@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#4C8DF6</color>
+    <color name="on_primary">#0B1220</color>
+    <color name="surface">#111721</color>
+    <color name="on_surface">#E4E7EC</color>
+    <color name="surface_variant">#1B2330</color>
+    <color name="outline">#2C3543</color>
+    <color name="text_muted">#8A93A3</color>
+
+    <!-- Fingerprint verified vs unverified. Deliberately distinct hues rather
+         than shades, since red/green alone is unreadable for a large share of
+         users. -->
+    <color name="verified">#5BB98B</color>
+    <color name="unverified">#E0A458</color>
+</resources>

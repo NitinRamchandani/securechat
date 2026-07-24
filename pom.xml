@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.securechat</groupId>
+  <artifactId>securechat</artifactId>
+  <version>2.0.0</version>
+  <packaging>jar</packaging>
+
+  <name>SecureChat</name>
+  <description>
+    Multi-user encrypted chat over TCP with UDP LAN discovery. Java SE core,
+    shared unchanged with the Android client.
+  </description>
+
+  <properties>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <!--
+    No dependencies, by design. Everything used is in the JDK: javax.crypto for
+    AES-GCM and RSA-OAEP, java.net for sockets, java.util.concurrent for the
+    thread pool. That is what lets the same classes drop into an Android module
+    without pulling a dependency tree onto the device.
+  -->
+  <dependencies/>
+
+  <build>
+    <sourceDirectory>src/main/java</sourceDirectory>
+    <testSourceDirectory>src/test/java</testSourceDirectory>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.4.1</version>
+        <configuration>
+          <archive>
+            <manifest>
+              <mainClass>com.securechat.server.ChatServer</mainClass>
+            </manifest>
+          </archive>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

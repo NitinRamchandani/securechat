@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Manifest for the SecureChat Android client.
+
+  Three declarations here are not optional and are the usual cause of a client
+  that builds cleanly and then fails at runtime:
+
+  1. FOREGROUND_SERVICE plus foregroundServiceType="dataSync". From Android 14
+     (API 34) a foreground service must declare a type, and starting one
+     without a matching type throws MissingForegroundServiceTypeException.
+
+  2. CHANGE_WIFI_MULTICAST_STATE. Peer discovery uses UDP multicast, and
+     Android drops multicast packets at the driver level unless a
+     MulticastLock is held. Without this permission the lock cannot be
+     acquired and discovery silently returns nothing, with no error.
+
+  3. android:usesCleartextTraffic="false". The chat protocol does its own
+     RSA/AES encryption over a raw socket, so it is not TLS and is not HTTP.
+     Setting this to false makes sure no other part of the app quietly falls
+     back to plaintext HTTP.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.securechat.android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Required to acquire a MulticastLock for peer discovery. -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+
+    <!-- The connection is held by a foreground service so it survives the
+         activity being backgrounded or rotated. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <!-- API 33+ requires runtime consent before a notification is shown, and
+         a foreground service must show one. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="false"
+        android:theme="@style/Theme.SecureChat">
+
+        <activity
+            android:name=".ChatActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Not exported. Nothing outside this app has any business binding
+             to a service that holds an authenticated session. -->
+        <service
+            android:name=".ChatConnectionService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+    </application>
+
+</manifest>

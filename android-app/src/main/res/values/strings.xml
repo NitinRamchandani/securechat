@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SecureChat</string>
+
+    <!-- Connection -->
+    <string name="hint_host">Server host</string>
+    <string name="hint_port">Port</string>
+    <string name="hint_username">Username</string>
+    <string name="hint_room">Room</string>
+    <string name="action_connect">Connect</string>
+    <string name="action_disconnect">Disconnect</string>
+
+    <!-- Messaging -->
+    <string name="title_room">%1$s · %2$d online</string>
+    <string name="hint_message">Message</string>
+    <string name="action_send">Send</string>
+
+    <!-- Service notification -->
+    <string name="notification_channel_name">Connection</string>
+    <string name="notification_channel_description">Shown while a chat session is open</string>
+    <string name="notification_connected">Connected to %1$s</string>
+    <string name="notification_connecting">Connecting\u2026</string>
+
+    <!--
+      The fingerprint is shown so the user can compare it out of band. An
+      encrypted channel to an unverified party is a channel to whoever
+      answered, so the value only means something if someone reads it.
+    -->
+    <string name="label_fingerprint">Server fingerprint</string>
+    <string name="fingerprint_warning">Compare this with the operator before trusting the session.</string>
+
+    <!-- Errors -->
+    <string name="error_connect_failed">Could not connect: %1$s</string>
+    <string name="error_disconnected">Disconnected: %1$s</string>
+    <string name="error_empty_host">Enter a server host.</string>
+    <string name="error_empty_username">Enter a username.</string>
+</resources>
